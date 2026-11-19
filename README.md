@@ -1,29 +1,32 @@
-# KKWE 触发答疑 Skill
+# KKWE 触发编写助手
 
-帮助魔兽争霸 III 地图作者设计与排查可展开的 GUI 触发树。默认样例为 [8×6 背包完整 GUI 树](references/bag48-gui.md)，包含变量、初始化、按键、鼠标、移动互换、丢弃、同步校验及逐格绘制。
+版本 2026.11.19.1
 
-## 安装
+加载 Skill 后，直接告诉 AI 你想实现什么。AI 会核对当前地图和节点，为你的需求编写完整中文 GUI 触发，提供变量、事件、条件、动作与测试结果。需要直接写进地图时，在需求中明确说明。
 
-下载 [轻量安装包](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/latest/download/kkwe-trigger-coach-lite.zip)（[备用地址](https://raw.githubusercontent.com/ugcgamerr/kkwe-trigger-coach/main/data/kkwe-trigger-coach-lite.zip)），解压后把整个 kkwe-trigger-coach 目录放进 AI 客户端的 Skill 目录，重新加载。需要本机 Python 3.8+。
+例如可以说“帮我实现英雄进入训练区域后，每名玩家第一次进入时显示提示，再次进入不提示。请写成完整 GUI 触发。”
 
-已有安装需更新规则和脚本，数据库的按需更新另行运行。
+## 安装与开始
 
-## 答题前连接当前地图
+1. 准备支持本地 Skill、文件读取与命令执行的 AI 客户端，本机安装 Python 3.8 或更高版本。编辑器须启用官方 MCP，并打开目标地图。
+2. 解压安装包，把整个 kkwe-trigger-coach 文件夹导入客户端的 Skill 管理入口，或放入客户端明确配置的 Skill 目录。各客户端目录不同，以其设置为准。
+3. 刷新技能列表或开启新会话，确认能识别 kkwe-trigger-coach。只上传 ZIP 并不一定会完成安装。
+4. 直接描述你的触发需求。AI 自动检查工具和地图，必要时只询问缺失的功能信息。
 
-先在 KKWE 打开目标地图。AI 使用当前实例的实际官方 MCP 地址连接，并由 get_map_info 确认地图。确认成功后先扫描当前节点定义，再检索案例和给出触发树。
+当前包采用标准 SKILL.md 结构。客户端能否执行本地 Python、访问本机 MCP 仍取决于其能力与权限。本次发布准备检查不等于所有客户端都已实测。
 
-下面将端口和安装标识换为实际值。
+## 更新、资料与卸载
 
-```powershell
-python -X utf8 scripts/scan_editor.py http://127.0.0.1:实际端口/mcp --profile 该KKWE安装的固定标识
-python -X utf8 scripts/ask.py 背包 --kind 实测 --editor-url http://127.0.0.1:实际端口/mcp
-python -X utf8 scripts/ask.py --show ID --editor-url http://127.0.0.1:实际端口/mcp
-```
+更新前备份自己改过的文件，再替换同名 Skill 文件夹并刷新会话。规则和脚本版本与资料库版本分别更新，资料库自动更新不会替换 Skill 规则。
 
-检索入口在每次搜索和读取正文前检查MCP握手及地图确认。连接失败时会提示原因并停止。资料库按需下载，成功检查后的24小时内复用缓存，下载内容经过SHA-256和数据库完整性检查。
+AI 根据需要下载公开资料库，首次使用需要访问下载服务。已有缓存时下载失败会继续使用可用旧库。缓存默认位于 Windows 的 %LOCALAPPDATA%/kkwe-trigger-coach，其次使用 XDG_CACHE_HOME 或用户 .cache 目录。节点扫描也会在本机保存快照，位置由扫描命令的 cache 参数确定。
 
-## GUI 样例
+使用期间，Python 检索和扫描脚本访问公开资料下载地址及本机编辑器。向所选 AI 服务提供的对话和工具结果遵循该客户端的数据处理方式。问题涉及未公开地图时，请按自己的资料管理要求使用。
 
-随包提供 [全部原始触发树](assets/bag48-gui/trigger/catalog.lml)、[中文展开树](references/bag48-gui.md)和[验收记录](references/bag48-verification.json)。功能逻辑10个触发器，另有1个测试场景触发器，合计284个GUI节点。2026-11-11单机测试中，作者确认纹理、B开关、移动、互换和拖到地面丢弃正常。多人联机和满包边界等项目在验收记录中保留待测状态。
+卸载时从客户端移除或禁用该 Skill，再删除对应安装目录。缓存可按需单独清理。
 
-案例库还保留26张演示图的目录、20张图导出的282份触发和节点及接口资料，使用时核对当前实例的版本、扩展、变量与物编依赖。
+## 使用范围
+
+社群公开地图、触发和配套材料仅供学习，不得商用，保留原作者及原许可信息。具体说明见 NOTICE.md。随包资料由 AI 按需参考，作者可以直接提需求。
+
+地图交付分别标明结构回读、编译与游戏测试情况。运行环境或工具能力不足时，AI 会说明具体卡点与未完成的验证。

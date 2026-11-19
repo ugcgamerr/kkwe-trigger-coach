@@ -1,0 +1,45 @@
+"""Build the downloadable skill from this checkout, with an explicit file list."""
+import argparse
+import os
+from pathlib import Path
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def build(output):
+    files = [ROOT / name for name in (
+        "SKILL.md", "README.md", "NOTICE.md",
+        "scripts/ask.py", "scripts/search.py",
+        "scripts/library.py", "scripts/scan_editor.py")]
+    for folder in ("references", "assets/bag48-gui"):
+        files.extend(p for p in (ROOT / folder).rglob("*")
+                     if p.is_file() and "__pycache__" not in p.parts)
+    files = sorted(set(files))
+    for path in files:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".zip", delete=False) as temp:
+        staged = Path(temp.name)
+    try:
+        with zipfile.ZipFile(staged, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in files:
+                name = "kkwe-trigger-coach/" + path.relative_to(ROOT).as_posix()
+                entry = zipfile.ZipInfo(name, date_time=(2026, 11, 19, 0, 0, 0))
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                archive.writestr(entry, path.read_bytes())
+        with zipfile.ZipFile(staged) as archive:
+            bad = archive.testzip()
+            if bad:
+                raise ValueError("Invalid archive member: " + bad)
+        os.replace(staged, output)
+    finally:
+        staged.unlink(missing_ok=True)
+    print(str(output))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "data/kkwe-trigger-coach-lite.zip")
+    args = parser.parse_args()
+    build(args.output.resolve())
