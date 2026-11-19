@@ -89,7 +89,7 @@ def ensure_library(check_updates=True, *, force_update=False, cache=None, fetch=
             if fallback:
                 print(f"更新未完成，继续使用已有资料。{exc}", file=sys.stderr)
                 return old
-            raise RuntimeError(f"首次取库未成功。请确认可访问 {REPO} 的 Release，或使用完整离线包。{exc}") from exc
+            raise RuntimeError(f"首次取库未成功。请确认可访问 {REPO} 的 Release，并重试。也可由 AI 继续依据当前编辑器节点设计本题，明确说明资料检索未完成。{exc}") from exc
         state.execute("INSERT OR REPLACE INTO current VALUES(1,?,?)", (path.stem, now()))
         state.commit()
         return path
