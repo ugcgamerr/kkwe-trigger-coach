@@ -11,7 +11,8 @@ def build(output):
     files = [ROOT / name for name in (
         "SKILL.md", "README.md", "NOTICE.md",
         "scripts/ask.py", "scripts/search.py",
-        "scripts/library.py", "scripts/scan_editor.py")]
+        "scripts/library.py", "scripts/scan_editor.py",
+        "scripts/validate_gui_params.py")]
     for folder in ("references", "assets/bag48-gui"):
         files.extend(p for p in (ROOT / folder).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts)
