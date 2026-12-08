@@ -12,7 +12,8 @@ def build(output):
         "SKILL.md", "README.md", "NOTICE.md",
         "scripts/ask.py", "scripts/search.py",
         "scripts/library.py", "scripts/scan_editor.py",
-        "scripts/validate_gui_params.py")]
+        "scripts/validate_gui_params.py", "scripts/blueprint.py",
+        "scripts/workflow.py", "scripts/acceptance.py", "scripts/collect_evidence.py", "scripts/create_gui_trigger.py", "scripts/check_bag48_source.ps1")]
     for folder in ("references", "assets/bag48-gui"):
         files.extend(p for p in (ROOT / folder).rglob("*")
                      if p.is_file() and "__pycache__" not in p.parts)
@@ -26,10 +27,13 @@ def build(output):
     try:
         with zipfile.ZipFile(staged, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in files:
-                name = "kkwe-trigger-coach/" + path.relative_to(ROOT).as_posix()
+                name = "kkwe-trigger-coach-lite/" + path.relative_to(ROOT).as_posix()
                 entry = zipfile.ZipInfo(name, date_time=(2026, 11, 19, 0, 0, 0))
                 entry.compress_type = zipfile.ZIP_DEFLATED
-                archive.writestr(entry, path.read_bytes())
+                content = path.read_bytes()
+                if path == ROOT / "SKILL.md":
+                    content = content.replace(b"name: kkwe-trigger-coach", b"name: kkwe-trigger-coach-lite", 1)
+                archive.writestr(entry, content)
         with zipfile.ZipFile(staged) as archive:
             bad = archive.testzip()
             if bad:

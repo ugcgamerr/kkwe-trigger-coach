@@ -8,11 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 KINDS = ("实测", "地图", "触发", "配套", "群问题", "节点", "KKAPI", "JASS", "资料", "旧文档")
 
 
-def search(db, words, kind, limit):
+def search(db, words, kind, limit, match_all=True):
     filters = ["kind = ?" if kind else "kind != '旧文档'"]
     params = [kind] if kind else []
+    matches = ["(instr(lower(title), lower(?)) > 0 OR instr(lower(body), lower(?)) > 0)" for _ in words]
+    filters.append("(" + (" AND " if match_all else " OR ").join(matches) + ")")
     for word in words:
-        filters.append("(instr(lower(title), lower(?)) > 0 OR instr(lower(body), lower(?)) > 0)")
         params.extend([word, word])
     title_score = " + ".join("(instr(lower(title), lower(?)) > 0)" for _ in words)
     sql = f"""SELECT rowid, kind, title, scope, path FROM entries
@@ -26,7 +27,7 @@ def search(db, words, kind, limit):
 def main(database=None, kinds=KINDS, before_search=None):
     parser = argparse.ArgumentParser(description="按关键词查 KKWE 作者案例及原文件。多个词以空格分隔。")
     parser.add_argument("words", nargs="*")
-    parser.add_argument("--kind", choices=kinds)
+    parser.add_argument("--kind", choices=(*kinds, "案例"), help="可省略；案例搜索全部非归档分类")
     parser.add_argument("--limit", type=int, default=8, choices=range(1, 101), metavar="1–100")
     parser.add_argument("--show", type=int, metavar="ID", help="查看本版索引中指定条目的全文")
     if before_search is not None:
@@ -47,11 +48,16 @@ def main(database=None, kinds=KINDS, before_search=None):
                 parser.exit(1, "该条目不存在。\n")
             print("\n".join(row))
         else:
-            rows = search(db, words, args.kind, args.limit)
+            kind = None if args.kind == "案例" else args.kind
+            rows = search(db, words, kind, args.limit)
+            if not rows and len(words) > 1:
+                rows = search(db, words, kind, args.limit, match_all=False)
+                if rows:
+                    print("无全词匹配，以下是部分关键词结果。")
             for row_id, kind, title, scope, path in rows:
                 print(f"[{row_id}] {kind} | {title} | {scope}\n    {path}")
             if not rows:
-                print("未找到匹配条目。可改用技能名、事件或节点名再查。")
+                print("查询完成，无匹配条目。可按事件、判断、动作拆开查，或核对当前编辑器节点定义。")
     finally:
         db.close()
 
