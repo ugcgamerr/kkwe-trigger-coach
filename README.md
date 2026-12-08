@@ -1,12 +1,12 @@
 # KKWE 触发编写助手
 
-版本 2026.12.08.1（候选版）
+版本 2026.12.08.2（候选版）
 
 加载 Skill 后，直接描述要实现的效果，例如“英雄进入营地加 100 金币，普通单位不给奖励”。可以先问写法，也可以打开地图，明确说“请写进这张测试图”。
 
 ## 安装与开始
 
-[下载 2026.12.08.1 候选版安装包](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/download/public-2026.12.08.1/kkwe-trigger-coach-lite.zip) · [版本说明](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/tag/public-2026.12.08.1)
+[下载 2026.12.08.2 候选版安装包](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/download/public-2026.12.08.2/kkwe-trigger-coach-lite.zip) · [版本说明](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/tag/public-2026.12.08.2)
 
 1. 解压本 ZIP，将整个 `kkwe-trigger-coach-lite` 文件夹导入支持本地 Skill 的 AI 客户端，刷新技能列表或新开会话。
 2. 问普通写法可以直接开始。自动查资料需要客户端能运行本地 Python 3.8 或更高版本。安装包附带基础模板和压缩资料库，首次查资料可离线完成。
