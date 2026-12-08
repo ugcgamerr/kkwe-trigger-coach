@@ -1,11 +1,51 @@
 """Search the author's bundled reference material without external dependencies."""
 import argparse
+import json
 import sqlite3
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ("实测", "地图", "触发", "配套", "群问题", "节点", "KKAPI", "JASS", "资料", "旧文档")
+
+
+def add_editor_nodes(db):
+    """Combine the bundled editor definitions and the read-only historical library."""
+    catalog = json.loads((ROOT / "references" / "kkwe-2.0.17-nodes.json").read_text("utf-8"))
+    records = []
+    categories = {"TC_KKAPI": "[KKWE]", "TC_KKPRE": "[KKPRE]"}
+    for index, node in enumerate(catalog["nodes"], 1):
+        section, name = node["key"].split("/", 1)
+        category = categories[node["category"]]
+        kind = {"event": "事件", "condition": "条件", "action": "动作", "call": "取值"}[section]
+        title = f"{node['title']} · {name} ({kind})"
+        scope = f"KKWE {catalog['editor_version']} {category}"
+        lines = [node["key"], "分类 " + category, node["description"], node["comment"]]
+        for number, param in enumerate(node["params"], 1):
+            parts = [f"参数 {number}  {param['type']}"]
+            if param["default_value"] != "":
+                parts.append(f"默认 {param['default_value']}")
+            if "min" in param:
+                parts.append(f"最小 {param['min']}")
+            if "max" in param:
+                parts.append(f"最大 {param['max']}")
+            lines.append("，".join(parts))
+        if node["return_type"]:
+            lines.append("返回类型 " + node["return_type"])
+        if node["script_name"]:
+            lines.append("脚本名 " + node["script_name"])
+        lines.append("本次变化 " + node["change"])
+        if node["change"] != "新增":
+            lines.append("旧分类 [KKPRE]，当前分类 [KKWE]。")
+        if node["change"] == "分类迁移并移除槽位上限":
+            lines.append("第 2 个参数保留下限 0，定义里已移除上限 3。游戏实际槽位范围需在目标物品上测试。")
+        records.append((-index, "节点", title, scope, "references/kkwe-2.0.17-nodes.json#" + node["key"],
+                        "\n".join(line for line in lines if line)))
+    db.execute("CREATE TEMP TABLE current_nodes (id INTEGER PRIMARY KEY, kind, title, scope, path, body)")
+    db.executemany("INSERT INTO current_nodes VALUES (?,?,?,?,?,?)", records)
+    db.execute("""CREATE TEMP VIEW entries AS
+                  SELECT rowid AS rowid, kind, title, scope, path, body FROM main.entries
+                  UNION ALL SELECT id, kind, title, scope, path, body FROM current_nodes""")
 
 
 def search(db, words, kind, limit, match_all=True):
@@ -18,7 +58,7 @@ def search(db, words, kind, limit, match_all=True):
     title_score = " + ".join("(instr(lower(title), lower(?)) > 0)" for _ in words)
     sql = f"""SELECT rowid, kind, title, scope, path FROM entries
               WHERE {' AND '.join(filters)}
-              ORDER BY ({title_score}) DESC,
+              ORDER BY ({title_score}) DESC, (rowid < 0) DESC,
                   CASE kind WHEN '实测' THEN 0 WHEN '地图' THEN 1 WHEN '触发' THEN 2 ELSE 3 END,
                   length(title), rowid LIMIT ?"""
     return db.execute(sql, [*params, *words, limit]).fetchall()
@@ -42,6 +82,7 @@ def main(database=None, kinds=KINDS, before_search=None):
     uri = path.as_uri() + "?mode=ro"
     db = sqlite3.connect(uri, uri=True)
     try:
+        add_editor_nodes(db)
         if args.show is not None:
             row = db.execute("SELECT kind,title,scope,path,body FROM entries WHERE rowid=?", (args.show,)).fetchone()
             if row is None:

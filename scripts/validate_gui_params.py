@@ -122,6 +122,20 @@ def validate(catalog, blueprint):
                     error(path + '/0', 'Target variable is missing from declarations')
         for i, (p, f) in enumerate(zip(parameters, formal)):
             ppath = path + '/' + str(i)
+            if (f['type'] == 'integer' and isinstance(p, dict) and p.get('type') == 'string'
+                    and isinstance(p.get('value'), str)):
+                literal = p['value'].strip()
+                digits = literal[1:] if literal.startswith(('+', '-')) else literal
+                if digits.isascii() and digits.isdecimal() and ('min' in f or 'max' in f):
+                    try:
+                        number = int(literal)
+                    except ValueError:
+                        error(ppath, 'Invalid integer literal')
+                    else:
+                        if 'min' in f and number < f['min']:
+                            error(ppath, 'Integer literal is below the current node minimum')
+                        if 'max' in f and number > f['max']:
+                            error(ppath, 'Integer literal exceeds the current node maximum')
             is_assignment = section == 'action' and name == 'SetVariable'
             expected = assigned_type if is_assignment and i == 1 else f['type']
             parameter(p, expected, ppath, target=is_assignment and i == 0, default=f.get('default_value'))

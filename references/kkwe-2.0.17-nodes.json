@@ -1,0 +1,5237 @@
+{
+  "editor_version": "2.0.17.2634",
+  "baseline_date": "2026-11-17",
+  "nodes": [
+    {
+      "key": "action/DzCommandBarResize",
+      "title": "技能栏 - 设置技能栏按钮数量",
+      "description": "设置技能栏的数量为 ${row}行 ${col}列",
+      "comment": "可能有必要重新设置一下ui坐标, 减少数量需要先获取 ui 记录 调整 再删除 不然会泄露",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "3",
+          "type": "integer"
+        },
+        {
+          "default_value": "4",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzItemAddAbility",
+      "title": "物品 - 添加技能",
+      "description": "为物品 ${whichItem} 添加技能 ${ability_id}，允许重复技能ID ${allow_duplicate}",
+      "comment": "添加到技能列表末尾；允许重复ID默认为false，已有同ID技能时添加失败；true时忽略技能ID重复并新增槽位；普通可携带物品支持超过4个技能；神符类物品最多4个",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "false",
+          "type": "boolean"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzItemAddAbilityByTargetItem",
+      "title": "物品 - 添加技能(复制指定物品技能)",
+      "description": "为物品 ${whichItem} 添加新技能 从目标物品 ${targetItem} 槽位 ${slot_index} 的技能进行复制，允许重复ID ${allow_duplicate}",
+      "comment": "目标槽位从0开始；允许重复ID默认为false，当前物品已有同ID技能时添加失败；true时忽略技能ID重复并新增独立槽位，也可从自身复制",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "false",
+          "type": "boolean"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzItemRemoveAbility",
+      "title": "物品 - 删除技能",
+      "description": "从物品 ${whichItem} 删除槽位 ${slot_index} 的技能",
+      "comment": "技能槽位从0开始，后续技能槽位前移",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzItemRemoveAbilityById",
+      "title": "物品 - 删除技能(指定ID)",
+      "description": "从物品 ${whichItem} 删除技能ID为 ${ability_id} 的技能",
+      "comment": "删除首个匹配的物品技能，后续槽位前移",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityArea",
+      "title": "物品 - 设置物品技能施法范围",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的影响范围为 ${area}",
+      "comment": "改物品影响范围; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "min": 0,
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityAreaEffectArt",
+      "title": "物品 - 设置物品技能区域效果",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的区域效果 为 ${art_list}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整模型路径列表，多个模型以逗号,分隔 实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityBackSwing",
+      "title": "物品 - 设置物品技能施法后摇",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的施法后摇为 ${value}",
+      "comment": "仅适用于已生成的施法类技能；技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityCastPoint",
+      "title": "物品 - 设置物品技能施法前摇",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的施法前摇为 ${value}",
+      "comment": "仅适用于已生成的施法类技能；技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityCastTime",
+      "title": "物品 - 设置物品技能魔法施法时间",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的魔法施法时间为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品 改完 刷新物品后生效; 开始施法前的准备时间.暗影突袭的此项为伤害间隔.暴风雪和火焰雨的此项为每波间隔;",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityCasterAnimation",
+      "title": "物品 - 设置物品技能施法者动画",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的施法者动画 为 ${animation}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；逗号分隔动画属性，例如spell,channel；修改覆盖该实例的所有等级；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityCasterArt",
+      "title": "物品 - 设置物品技能施法者特效",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的施法者特效 为 ${art_list}",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityCasterAttach",
+      "title": "物品 - 设置物品技能施法者特效附加点",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的施法者特效附加点 第 ${attach_index} 组 为 ${attach_point}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；绑点组索引为0至1，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "max": 1,
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityCool",
+      "title": "物品 - 设置物品技能冷却",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的当前冷却为 ${cool}，最大冷却为 ${max_cool}",
+      "comment": "物品独立冷却, 修改后时间独立于物品冷却组; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "min": 0,
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "min": 0,
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityCost",
+      "title": "物品 - 设置物品技能魔法消耗",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的魔法消耗为 ${cost}",
+      "comment": "主动物品施法耗蓝; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataA",
+      "title": "物品 - 设置物品技能数据A",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据A 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataB",
+      "title": "物品 - 设置物品技能数据B",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据B 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataC",
+      "title": "物品 - 设置物品技能数据C",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据C 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataD",
+      "title": "物品 - 设置物品技能数据D",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据D 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataE",
+      "title": "物品 - 设置物品技能数据E",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据E 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataF",
+      "title": "物品 - 设置物品技能数据F",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据F 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataG",
+      "title": "物品 - 设置物品技能数据G",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据G 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataH",
+      "title": "物品 - 设置物品技能数据H",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据H 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDataI",
+      "title": "物品 - 设置物品技能数据I",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的数据I 为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityDisable",
+      "title": "物品 - 禁用技能",
+      "description": "禁用物品 ${whichItem} 第 ${slot_index} 个技能",
+      "comment": "技能槽从 0 开始；禁用和启用按次数配对；重复禁用需要对应次数的启用",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityDuration",
+      "title": "物品 - 设置物品技能持续时间(普通)",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的持续时间(普通)为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityEffectArt",
+      "title": "物品 - 设置物品技能目标点特效",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的目标点特效 为 ${art_list}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整模型路径列表，多个模型以逗号,分隔 实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityEnable",
+      "title": "物品 - 启用技能",
+      "description": "启用物品 ${whichItem} 第 ${slot_index} 个技能",
+      "comment": "技能槽从 0 开始；禁用和启用按次数配对；重复禁用需要对应次数的启用",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityHeroDuration",
+      "title": "物品 - 设置物品技能持续时间(英雄)",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的持续时间(英雄)为 ${value}",
+      "comment": "技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityLightningEffect",
+      "title": "物品 - 设置物品技能闪电效果",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的闪电效果 为 ${lightning_list}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整闪电类型ID列表，以逗号分隔，例如CLPB,CLSB；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileArc",
+      "title": "物品 - 设置物品技能投射物弧度",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的投射物弧度为 ${missile_arc}",
+      "comment": "技能槽从 0 开始；独立修改该物品；投射物数量仅用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileArt",
+      "title": "物品 - 设置物品技能投射物模型",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的投射物模型为 ${missile_art}",
+      "comment": "技能槽从 0 开始；独立修改该物品；投射物数量仅用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileCount",
+      "title": "物品 - 设置物品技能弹幕投射物数量",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的弹幕投射物数量为 ${missile_count}",
+      "comment": "技能槽从 0 开始；独立修改该物品；投射物数量仅用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileDamage",
+      "title": "物品 - 设置物品技能弹幕伤害",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的单目标伤害 ${damage}，总伤害上限 ${max_damage}，攻击类型 ${atktp}，伤害类型 ${dmgtp}",
+      "comment": "技能槽从 0 开始；用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "attacktype"
+        },
+        {
+          "default_value": "",
+          "type": "damagetype"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileHoming",
+      "title": "物品 - 设置物品技能投射物允许自导",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的投射物追踪为 ${missile_homing}",
+      "comment": "技能槽从 0 开始；独立修改该物品；投射物数量仅用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityMissileSpeed",
+      "title": "物品 - 设置物品技能投射物速度",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的投射物速度为 ${missile_speed}",
+      "comment": "技能槽从 0 开始；独立修改该物品；投射物数量仅用于弹幕类技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityRange",
+      "title": "物品 - 设置物品技能施法距离",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的施法距离为 ${range}",
+      "comment": "改物品施法距离; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "min": 0,
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilityReqLevel",
+      "title": "物品 - 设置物品技能需求等级",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的需求等级为 ${required_level}",
+      "comment": "需求等级2以上可以对魔法免疫单位释放; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemAbilitySpecialArt",
+      "title": "物品 - 设置物品技能特殊效果",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的特殊效果 为 ${art_list}",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；特殊绑点用分号;分组，例如left hand;right hand；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilitySpecialAttach",
+      "title": "物品 - 设置物品技能特殊效果附加点",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的特殊效果附加点 为 ${attach_point}",
+      "comment": "特殊绑点以分号;分组，例如left hand;right hand；每组内部支持空格或逗号；重新设置会替换所有组；getter返回原始输入；单位和物品技能共用规则；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilitySpellBookAddAbility",
+      "title": "物品 - 设置物品技能魔法书列表添加技能",
+      "description": "添加物品 ${whichItem} 第 ${slot_index} 个技能的魔法书内技能 ${add_abil_id}",
+      "comment": "技能槽从 0 开始；保留其余技能的冷却；仅适用于魔法书",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilitySpellBookList",
+      "title": "物品 - 设置物品技能魔法书列表",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的魔法书列表为 ${abil_list}，保留已有技能冷却 ${save_cooldown}",
+      "comment": "技能槽从 0 开始；仅适用于魔法书；用逗号分隔四字符技能ID，最多11个，不可重复；空字符串清空列表",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilitySpellBookRemoveAbility",
+      "title": "物品 - 设置物品技能魔法书列表移除技能",
+      "description": "移除物品 ${whichItem} 第 ${slot_index} 个技能的魔法书内技能 ${remove_abil_id}",
+      "comment": "技能槽从 0 开始；保留其余技能的冷却；仅适用于魔法书",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityTargetArt",
+      "title": "物品 - 设置物品技能目标特效",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的目标特效 为 ${art_list}",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityTargetAttach",
+      "title": "物品 - 设置物品技能目标特效附加点",
+      "description": "设置物品 ${whichItem} 的第 ${slot_index} 个技能的目标特效附加点 第 ${attach_index} 组 为 ${attach_point}",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；绑点组索引为0至5，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "max": 5,
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemAbilityTargs",
+      "title": "物品 - 设置物品技能目标允许",
+      "description": "设置物品 ${whichItem} 第 ${slot_index} 个技能的目标允许为 ${target_flags}",
+      "comment": "物品目标技能的目标允许; 技能槽从0开始；独立物品修改 不影响其他物品  改完 刷新物品后生效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "DzConvertStr2Targs",
+          "type": "TargetFlags"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "action/DzSetItemArt",
+      "title": "物品 - 设置图标",
+      "description": "设置物品 ${whichItem} 的图标为 ${art}",
+      "comment": "独立物品修改 不影响其他物品",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "imagefile"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzSetItemFrontAbility",
+      "title": "物品 - 设置前台技能",
+      "description": "设置物品 ${whichItem} 的前台技能为第 ${slot_index} 个技能，使用技能施法动画 ${use_animation}，使用技能冷却 ${use_cooldown}，使用技能图标 ${use_icon}，使用技能提示 ${use_tip}，使用技能扩展提示 ${use_ubertip}",
+      "comment": "技能索引从0开始，支持额外技能槽；-1取消指定。支持普通可携带物品的主动和被动技能。被动技能可提供前台图标、提示和扩展提示，保留被动效果，不产生使用命令，也不会触发后台主动技能；动画和技能冷却选项不使其变成主动技能。主动技能的实际施法、距离、耗蓝、范围及目标类型均使用指定技能；不会改变技能槽位顺序。开启对应选项时使用前台技能的动画、当前冷却值、图标（包含右键移动时的鼠标图标）、当前等级的提示或扩展提示，提示与扩展提示独立控制；关闭时保留物品原有处理。其他技能的被动效果保留；指定信息随拾取、丢弃及复制保留；移除前台技能后取消指定。",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": -1,
+          "type": "integer"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        },
+        {
+          "default_value": "true",
+          "type": "boolean"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemSellPrice",
+      "title": "物品 - 设置卖回商店的价格",
+      "description": "设置物品 ${whichItem} 卖回商店返还金币 ${gold}，木材 ${lumber}",
+      "comment": "仅修改该物品的最终返还值，必须非负；不再乘以出售比例或使用次数比例；不影响商店购买价格",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetItemTip",
+      "title": "物品 - 设置提示",
+      "description": "设置物品 ${whichItem} 的提示为 ${tip}",
+      "comment": "独立物品修改 不影响其他物品",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzSetItemUberTip",
+      "title": "物品 - 设置扩展提示",
+      "description": "设置物品 ${whichItem} 的扩展提示为 ${ubertip}",
+      "comment": "独立物品修改 不影响其他物品",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzSetItemUpdate",
+      "title": "物品 - 刷新数据",
+      "description": "刷新物品 ${whichItem} 的显示与技能数据",
+      "comment": "会刷新该物品的全部顶层技能",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzSetUnitAbilityAreaEffectArt",
+      "title": "技能 - 设置技能区域效果",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的区域效果 为 ${art_list}",
+      "comment": "完整模型路径列表，多个模型以逗号,分隔 实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityCasterAnimation",
+      "title": "技能 - 设置技能施法者动画",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的施法者动画 为 ${animation}",
+      "comment": "逗号分隔动画属性，例如spell,channel；修改覆盖该实例的所有等级；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityCasterArt",
+      "title": "技能 - 设置技能施法者特效",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的施法者特效 为 ${art_list}",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityCasterAttach",
+      "title": "技能 - 设置技能施法者特效附加点",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的施法者特效附加点 第 ${attach_index} 组 为 ${attach_point}",
+      "comment": "绑点组索引为0至1，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "0",
+          "max": 1,
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityEffectArt",
+      "title": "技能 - 设置技能目标点特效",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的目标点特效 为 ${model_file}",
+      "comment": "选择一个目标点特效模型；实际显示时机由技能自身逻辑决定，技能需读取EffectArt字段才会显示；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "modelfile"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityLightningEffect",
+      "title": "技能 - 设置技能闪电效果",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的闪电效果 为 ${lightning_list}",
+      "comment": "完整闪电类型ID列表，以逗号分隔，例如CLPB,CLSB；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilitySpecialArt",
+      "title": "技能 - 设置技能特殊效果",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的特殊效果 为 ${art_list}",
+      "comment": "模型路径列表，以逗号分隔；实际使用的模型及显示时机由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilitySpecialAttach",
+      "title": "技能 - 设置技能特殊效果附加点",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的特殊效果附加点 为 ${attach_point}",
+      "comment": "特殊绑点以分号;分组，例如left hand;right hand；每组内部支持空格或逗号；重新设置会替换所有组；getter返回原始输入；单位和物品技能共用规则；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityTargetArt",
+      "title": "技能 - 设置技能目标特效",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的目标特效 为 ${art_list}",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityTargetAttach",
+      "title": "技能 - 设置技能目标特效附加点",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的目标特效附加点 第 ${attach_index} 组 为 ${attach_point}",
+      "comment": "绑点组索引为0至5，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "0",
+          "max": 5,
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitAbilityUnArt",
+      "title": "技能 - 设置技能关闭按钮图标",
+      "description": "设置单位 ${u} 的技能 ${abil_id}的关闭按钮图标 为 ${art_path}",
+      "comment": "对应UnArt，即技能开启后用于关闭操作的按钮图标；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "",
+          "type": "imagefile"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "action/DzSetUnitInventorySize",
+      "title": "物品栏 - 设置单位物品栏格子数量",
+      "description": "设置单位 ${whichUnit} 的物品栏格子数量为 ${size}",
+      "comment": "格子数量必须在0到托管物品栏最大格数之间。缩小时，超出范围的物品会掉落；物品栏设置为销毁物品时则会销毁",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "GetTriggerUnit",
+          "type": "unit"
+        },
+        {
+          "default_value": "6",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBBAR",
+      "title": "Buff - 添加进度条 BBAR",
+      "description": "为单位 ${target} 添加 BBAR(进度条) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "只有ui变化 没有其他效果 相当于是个空的buff模版 可以用来显示自定义图标 跟 生命周期进度条",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBEah",
+      "title": "Buff - 添加荆棘光环 BEah",
+      "description": "为单位 ${target} 添加 BEah(荆棘光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 反弹伤害 ${returned_damage} 按百分比反弹 ${percent_returned}",
+      "comment": "持续时间内 反弹近战伤害",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BEah",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBEar",
+      "title": "Buff - 添加强击光环 BEar",
+      "description": "为单位 ${target} 添加 BEar(强击光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 近战奖励 ${melee_bonus} 远程奖励 ${ranged_bonus} 百分比奖励 ${percent_bonus} 攻击增加 ${attack_bonus}",
+      "comment": "持续时间内 增加攻击力",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BEar",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "1",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBEsh",
+      "title": "Buff - 添加暗影突袭 BEsh",
+      "description": "为单位 ${target} 添加 BEsh(暗影突袭) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 持续伤害 ${damage} 伤害间隔 ${interval} 移速减少(倍数) ${movespeedreduce} 攻速减少(倍数) ${attackspeedreduce} 速度衰减幅度 ${factor}",
+      "comment": "持续受到伤害 并且 减少攻速 移速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BEsh",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBEst",
+      "title": "Buff - 添加侦察 BEst",
+      "description": "为单位 ${target} 添加 BEst(侦察) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后死亡",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BEst",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBEsv",
+      "title": "Buff - 添加复仇之魂 BEsv",
+      "description": "为单位 ${target} 添加 BEsv(复仇之魂) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后杀死",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BEsv",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHab",
+      "title": "Buff - 添加辉煌光环 BHab",
+      "description": "为单位 ${target} 添加 BHab(辉煌光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 每秒魔法恢复 ${mana_regen}",
+      "comment": "持续时间内 获得魔法恢复",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHab",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHad",
+      "title": "Buff - 添加专注光环 BHad",
+      "description": "为单位 ${target} 添加 BHad(专注光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 护甲增加 ${armor_bonus}",
+      "comment": "持续时间内 增加护甲",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHad",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHav",
+      "title": "Buff - 添加天神下凡 BHav",
+      "description": "为单位 ${target} 添加 BHav(天神下凡) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 护甲增加 ${armor} 生命增加 ${life} 攻击增加 ${attack} 魔法伤害降低(倍数) ${magic_reduction}",
+      "comment": "持续时间内 增加护甲 生命 攻击 降低魔法伤害",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHav",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHbd",
+      "title": "Buff - 添加暴风雪 BHbd",
+      "description": "为单位 ${target} 添加 BHbd(暴风雪) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 每秒伤害 ${damage_per_second}",
+      "comment": "持续受到伤害",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHbd",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHca",
+      "title": "Buff - 添加冰冻冷箭 BHca",
+      "description": "为单位 ${target} 添加 BHca(冰冻冷箭) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速减少(%) ${movespeedreduce} 攻速减少(%) ${attackspeedreduce} 叠加类型 ${stacktype}",
+      "comment": "少了 每秒伤害 参数",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHca",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "7",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBHcaV2",
+      "title": "Buff - 添加冰冻冷箭 (没有堆积) BHca",
+      "description": "为单位 ${target} 添加 BHca(冰冻冷箭) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 每秒伤害 ${DPS} 移速减少(倍数) ${movespeedreduce} 攻速减少(倍数) ${attackspeedreduce} 叠加类型 ${stacktype}",
+      "comment": "期间受到伤害 并且移速 减攻",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BHca",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "7",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBIsh",
+      "title": "Buff - 添加猎头者灵魂 BIsh",
+      "description": "为单位 ${target} 添加 BIsh(猎头者灵魂) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后杀死",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BIsh",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBNbr",
+      "title": "Buff - 添加战争咆哮 BNbr",
+      "description": "为单位 ${target} 添加 BNbr(战争咆哮) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 攻击增加 ${attackbonus} 防御增加 ${armor} 生命恢复速度 ${healthregen} 魔法再生 ${manaregen}",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BNbr",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBNdc",
+      "title": "Buff - 添加黑暗转换 BNdc",
+      "description": "为单位 ${target} 添加 BNdc(黑暗转换) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 单位类型 ${unitID}",
+      "comment": "疑似内部硬编码 持续时间固定6秒",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BNdc",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "nzom",
+          "type": "unitcode"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBNsi",
+      "title": "Buff - 添加沉默魔法 BNsi",
+      "description": "为单位 ${target} 添加 BNsi(沉默魔法) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速增加(倍数) ${movespeed} 攻速增加(倍数) ${attackspeed} 禁止类型 ${disabletype} 失误几率(倍数) ${misschance}",
+      "comment": "持续时间内 增加或负数减少 移速 攻速,  禁止类型 1近战 2远程 4特殊 8魔法 如果要同时禁止近战跟远程 1+2即可 如果要禁止施法+8",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BNsi",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBNss",
+      "title": "Buff - 添加魔法护盾 BNss",
+      "description": "为单位 ${target} 添加 BNss(魔法护盾) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "持续时间内 能抵挡1次目标类技能 比如让风暴之锤技能无效",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "BNss",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBNtm",
+      "title": "Buff - 添加点金术 BNtm",
+      "description": "为单位 ${target} 添加 BNtm(点金术) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 玩家 ${player} 黄金奖励(倍数) ${gold} 木材奖励(倍数) ${lumber} 附加奖励 ${bonus}",
+      "comment": "到期后杀死单位 获得金币木材奖励 是物编 金币消耗、木材消耗的倍数",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BNtm",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "player"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBOac",
+      "title": "Buff - 添加命令光环 BOac",
+      "description": "为单位 ${target} 添加 BOac(命令光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 近战奖励 ${melee_bonus} 远程奖励 ${ranged_bonus} 百分比奖励 ${percent_bonus} 攻击增加 ${attack_bonus}",
+      "comment": "持续时间内 增加攻击力",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BOac",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "1",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBOae",
+      "title": "Buff - 添加耐久光环 BOae",
+      "description": "为单位 ${target} 添加 BOae(耐久光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速增加(倍数) ${move_speed} 攻速增加(倍数) ${attack_speed}",
+      "comment": "持续时间内 增加攻速 移速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BOae",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBOsf",
+      "title": "Buff - 添加野兽幽魂 BOsf",
+      "description": "为单位 ${target} 添加 BOsf(野兽幽魂) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后杀死",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BOsf",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBUau",
+      "title": "Buff - 添加邪恶光环 BUau",
+      "description": "为单位 ${target} 添加 BUau(邪恶光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 移速增加(倍数) ${move_speed} 生命恢复 ${life_regen}",
+      "comment": "持续时间内 增加移速 生命恢复速度",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BUau",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "1",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBUav",
+      "title": "Buff - 添加吸血光环 BUav",
+      "description": "为单位 ${target} 添加 BUav(吸血光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 吸血比例(%) ${life_steal}",
+      "comment": "持续时间内 攻击恢复生命",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BUav",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBUsl",
+      "title": "Buff - 添加睡眠 BUsl",
+      "description": "为单位 ${target} 添加 BUsl(睡眠) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "持续时间内不能移动 被攻击后唤醒",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BUsl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBUsp",
+      "title": "Buff - 添加睡眠 (暂停) BUsp",
+      "description": "为单位 ${target} 添加 BUsp(睡眠 (暂停)) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "BUsp",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBabr",
+      "title": "Buff - 添加荒芜恢复光环 Babr",
+      "description": "为单位 ${target} 添加 Babr(荒芜恢复光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 每秒生命恢复 ${life_regen}",
+      "comment": "持续时间内 获得生命恢复",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Babr",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBakb",
+      "title": "Buff - 添加战鼓光环 Bakb",
+      "description": "为单位 ${target} 添加 Bakb(战鼓光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 近战奖励 ${melee_bonus} 远程奖励 ${ranged_bonus} 百分比奖励 ${percent_bonus} 攻击增加 ${attack_bonus}",
+      "comment": "持续时间内 增加攻击力",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bakb",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "1",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBapl",
+      "title": "Buff - 添加疾病 Bapl",
+      "description": "为单位 ${target} 添加 Bapl(疾病) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 每秒伤害 ${damage_per_second}",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bapl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBarm",
+      "title": "Buff - 添加魔法恢复光环 Barm",
+      "description": "为单位 ${target} 添加 Barm(魔法恢复光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 每秒魔法恢复 ${mana_regen}",
+      "comment": "持续时间内 获得魔法恢复",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Barm",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBasl",
+      "title": "Buff - 添加减速光环 Basl",
+      "description": "为单位 ${target} 添加 Basl(减速光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速增加(倍数) ${move_speed} 攻速增加(倍数) ${attack_speed}",
+      "comment": "持续时间内 增加或负数降低移速攻速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Basl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBbar2",
+      "title": "Buff - 添加树皮术 Bbar",
+      "description": "为单位 ${target} 添加 Bbar(树皮术) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 护甲增加 ${armor}",
+      "comment": "持续时间内 增加护甲",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bbar",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBchd",
+      "title": "Buff - 添加运输船死亡 Bchd",
+      "description": "为单位 ${target} 添加 Bchd(运输船死亡) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速更新 ${move_speed_update} 攻速更新 ${attack_speed_update} 普通单位麻痹时间 ${unit_stun_duration} 英雄麻痹时间 ${hero_stun_duration}",
+      "comment": "先晕眩 再减速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bchd",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBcri",
+      "title": "Buff - 添加残废 Bcri",
+      "description": "为单位 ${target} 添加 Bcri(残废) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速减少(倍数) ${movespeedreduce} 攻速减少(倍数) ${attackspeedreduce} 伤害减少(倍数) ${attackreduce}",
+      "comment": "持续时间内 减攻速 移速 并且降低攻击",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bcri",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBcrs",
+      "title": "Buff - 添加诅咒 Bcrs",
+      "description": "为单位 ${target} 添加 Bcrs(诅咒) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 失误几率(%) ${misschance}",
+      "comment": "持续时间内 攻击丢失百分比 0~1",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bcrs",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBcy2",
+      "title": "Buff - 添加飓风 Bcy2",
+      "description": "为单位 ${target} 添加 Bcy2(飓风) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "持续时间内无敌且无法控制 被龙卷风吹到天上",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bcy2",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBcyc",
+      "title": "Buff - 添加飓风 Bcyc",
+      "description": "为单位 ${target} 添加 Bcyc(飓风) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "持续时间内无法选中 被龙卷风吹到天上",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bcyc",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBdbb",
+      "title": "Buff - 添加生命魔法吸取 Bdbb",
+      "description": "为单位 ${target} 添加 Bdbb(生命魔法吸取) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 生命上限 ${life_cap} 魔法上限 ${mana_cap} 生命衰减 ${life_decay} 魔法衰减 ${mana_decay} 生命抵消 ${life_offset} 魔法抵消 ${mana_offset} 生命百分比 ${life_percent} 魔法百分比 ${mana_percent} 初始生命奖励 ${life_bonus} 初始魔法奖励 ${mana_bonus}",
+      "comment": "临时获得当前生命跟魔法 到期后收回",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bdbb",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBdbl",
+      "title": "Buff - 添加生命吸取 Bdbl",
+      "description": "为单位 ${target} 添加 Bdbl(生命吸取) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 生命上限 ${life_cap} 魔法上限 ${mana_cap} 生命衰减 ${life_decay} 魔法衰减 ${mana_decay} 生命抵消 ${life_offset} 魔法抵消 ${mana_offset} 生命百分比 ${life_percent} 魔法百分比 ${mana_percent} 初始生命奖励 ${life_bonus} 初始魔法奖励 ${mana_bonus}",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bdbl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBdbm",
+      "title": "Buff - 添加魔法吸取 Bdbm",
+      "description": "为单位 ${target} 添加 Bdbm(魔法吸取) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 生命上限 ${life_cap} 魔法上限 ${mana_cap} 生命衰减 ${life_decay} 魔法衰减 ${mana_decay} 生命抵消 ${life_offset} 魔法抵消 ${mana_offset} 生命百分比 ${life_percent} 魔法百分比 ${mana_percent} 初始生命奖励 ${life_bonus} 初始魔法奖励 ${mana_bonus}",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bdbm",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBdvv",
+      "title": "Buff - 添加吞噬视野 Bdvv",
+      "description": "为单位 ${target} 添加 Bdvv(吞噬视野) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 玩家 ${player} 侦查类型 ${detect_type}",
+      "comment": "给敌方隐形单位添加此buff 为指定玩家视野可见",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bdvv",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "player"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBoar",
+      "title": "Buff - 添加生命恢复光环 Boar",
+      "description": "为单位 ${target} 添加 Boar(生命恢复光环) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 百分比奖励 ${percent_bonus} 每秒生命恢复 ${life_regen}",
+      "comment": "持续时间内 获得生命恢复",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Boar",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBprv",
+      "title": "Buff - 添加脉冲显形 Bprv",
+      "description": "为单位 ${target} 添加 Bprv(脉冲显形) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 玩家掩码 ${player_mask}",
+      "comment": "让单位提供给指定玩家视野  不是显隐 只是提供地形视野",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bprv",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "DzConvertForce2PlayerIdMark",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBpxf",
+      "title": "Buff - 添加凤凰火焰 Bpxf",
+      "description": "为单位 ${target} 添加 Bpxf(凤凰火焰) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 每秒伤害 ${damage_per_second}",
+      "comment": "持续受到伤害",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bpxf",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBroa",
+      "title": "Buff - 添加咆哮 Broa",
+      "description": "为单位 ${target} 添加 Broa(咆哮) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 攻击增加(倍数) ${attackincrease} 防御增加 ${armor} 生命恢复速度 ${healthregen} 魔法再生 ${manaregen}",
+      "comment": "持续时间内增加攻击 防御 生命恢复速度 魔法恢复",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Broa",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBrpl",
+      "title": "Buff - 添加补充生命 Brpl",
+      "description": "为单位 ${target} 添加 Brpl(补充生命) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "没有效果只有图标",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Brpl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBrpm",
+      "title": "Buff - 添加补充魔法 Brpm",
+      "description": "为单位 ${target} 添加 Brpm(补充魔法) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "没有效果只有图标",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Brpm",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBsha",
+      "title": "Buff - 添加共享视野 Bsha",
+      "description": "为单位 ${target} 添加 Bsha(共享视野) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 玩家 ${player} 侦查类型 ${detect_type}",
+      "comment": "给敌方隐形单位添加此buff 为指定玩家视野可见",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bsha",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "player"
+        },
+        {
+          "default_value": "3",
+          "type": "integer"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBslo",
+      "title": "Buff - 添加减速 Bslo",
+      "description": "为单位 ${target} 添加 Bslo(减速) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速增加(倍数) ${movespeed} 攻速增加(倍数) ${attackspeed}",
+      "comment": "持续时间内 增加或负数降低移速攻速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bslo",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBspe",
+      "title": "Buff - 添加速度加快 Bspe",
+      "description": "为单位 ${target} 添加 Bspe(速度加快) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 移速增加(倍数) ${movespeed} 攻速增加(倍数) ${attackspeed}",
+      "comment": "持续时间内 增加或负数降低移速攻速",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bspe",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBspl",
+      "title": "Buff - 添加灵魂锁链 Bspl",
+      "description": "为单位 ${target} 添加 Bspl(灵魂锁链) 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration} 分布伤害参数(%) ${rate}",
+      "comment": "友军或者自己的单位 所有拥有这个buff的单位会一起承担伤害",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bspl",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBstt",
+      "title": "Buff - 添加静止陷阱 Bstt",
+      "description": "为单位 ${target} 添加 Bstt(静止陷阱) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后杀死 期间隐藏",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bstt",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/DzUnitAddBuffBvng",
+      "title": "Buff - 添加复仇之魂 Bvng",
+      "description": "为单位 ${target} 添加 Bvng(复仇之魂) 来源为 ${source} 显示为 ${buffID} 等级 ${level} 魔法盗取优先级 ${spell_steal_priority} 持续时间 ${duration}",
+      "comment": "作为召唤单位 到期后杀死",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "UnitNull",
+          "type": "unit"
+        },
+        {
+          "default_value": "Bvng",
+          "type": "buffcode"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "action/KKCreateUnitText",
+      "title": "界面 - 在单位头顶创建文本界面",
+      "description": "${玩家} 可见: 为 ${单位} 在头顶创建文本界面 文本 ${文本} 字体 ${字体} Z轴偏移 ${Z轴偏移} 字体大小 ${字体大小} 颜色(${红}%,${绿}%,${蓝}%) 透明度 ${透明度}% X轴速率 ${X轴速率} Y轴速率 ${Y轴速率} 持续时间 ${持续时间}",
+      "comment": "动作版, 丢掉返回值, 生成后只能靠持续时间自动删除(持续时间填0会永久留着且拿不到句柄删除, 需要手动删就用函数版); 控件只在 ${玩家} 的客户端创建: 填本地玩家就是所有人可见(不用另外处理可见度), 填某个玩家就只有他看得到; 用界面模拟系统漂浮文字, 绕开漂浮文字100个的上限; 只在生成瞬间取一次单位坐标, 不会跟着单位走; Z轴取单位Z+头顶偏移所以默认就贴在头顶; 字体填字体文件路径(如 Fonts\\\\dfst-m3u.ttf); 字体大小填漂浮文字的字号(默认10.00); 颜色0~100; 透明度0不透明 100不可见; 速率是每秒飘出去的距离, 0就是原地不动(参考漂浮文字速率 64 / 90); 最后一秒会线性淡出",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "GetLocalPlayer",
+          "type": "player"
+        },
+        {
+          "default_value": "GetTriggerUnit",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "string"
+        },
+        {
+          "default_value": "Fonts\\dfst-m3u.ttf",
+          "type": "string"
+        },
+        {
+          "default_value": "0.0",
+          "type": "real"
+        },
+        {
+          "default_value": "10.00",
+          "type": "real"
+        },
+        {
+          "default_value": "100.00",
+          "type": "real"
+        },
+        {
+          "default_value": "100.00",
+          "type": "real"
+        },
+        {
+          "default_value": "100.00",
+          "type": "real"
+        },
+        {
+          "default_value": "0.00",
+          "type": "real"
+        },
+        {
+          "default_value": "0.00",
+          "type": "real"
+        },
+        {
+          "default_value": "0.00",
+          "type": "real"
+        },
+        {
+          "default_value": "0.00",
+          "type": "real"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzCloneItem",
+      "title": "物品 - 复制",
+      "description": "复制物品 ${whichItem} 到坐标 (${x}, ${y})",
+      "comment": "复制物品属性、外观、扩展数据、技能列表与技能修改；返回独立新物品；失败返回null",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        },
+        {
+          "default_value": "",
+          "type": "real"
+        }
+      ],
+      "return_type": "item",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzConvertForce2PlayerIdMark",
+      "title": "转化 - 玩家组转玩家掩码",
+      "description": "玩家组 ${玩家组} 转玩家掩码",
+      "comment": "获取玩家组里面玩家的掩码组合 相当于 mark|= 1 << 玩家id ",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "force"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetCommandBarButton",
+      "title": "技能栏 - 获取 技能栏 按钮",
+      "description": "获取 技能栏 位于 X:${x}, Y: ${y} 的按钮",
+      "comment": "CCommandButton",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "integer"
+        },
+        {
+          "default_value": "",
+          "type": "integer"
+        }
+      ],
+      "return_type": "frame",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetItemAbilityArea",
+      "title": "物品 - 获取物品技能影响范围",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的影响范围",
+      "comment": "物品技能的影响区域, 通魔技能决定点指示器范围; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityAreaEffectArt",
+      "title": "物品 - 获取物品技能区域效果",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的区域效果",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整模型路径列表，以逗号分隔；实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityBackSwing",
+      "title": "物品 - 获取物品技能施法后摇",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的施法后摇",
+      "comment": "仅适用于已生成的施法类技能；技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityCastPoint",
+      "title": "物品 - 获取物品技能施法前摇",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的施法前摇",
+      "comment": "仅适用于已生成的施法类技能；技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityCastTime",
+      "title": "物品 - 获取物品技能魔法施法时间",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的魔法施法时间",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityCasterAnimation",
+      "title": "物品 - 获取物品技能施法者动画",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的施法者动画",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；逗号分隔动画属性，例如spell,channel；修改覆盖该实例的所有等级；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityCasterArt",
+      "title": "物品 - 获取物品技能施法者特效",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的施法者特效",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityCasterAttach",
+      "title": "物品 - 获取物品技能施法者特效附加点",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的施法者特效附加点 第 ${attach_index} 组",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；绑点组索引为0至1，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性，使用原版解析；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "max": 1,
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityCool",
+      "title": "物品 - 获取物品技能当前冷却",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的当前冷却",
+      "comment": "物品技能当前剩余冷却时间; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityCost",
+      "title": "物品 - 获取物品技能魔法消耗",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的魔法消耗",
+      "comment": "主动物品施法耗蓝; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityCount",
+      "title": "物品 - 获取物品技能数量",
+      "description": "获取物品 ${whichItem} 的技能数量",
+      "comment": "返回原有技能与新增技能的总数量，原生空槽不计数；不计魔法书内部子技能；无效物品返回0",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataA",
+      "title": "物品 - 获取物品技能数据A",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据A",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataB",
+      "title": "物品 - 获取物品技能数据B",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据B",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataC",
+      "title": "物品 - 获取物品技能数据C",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据C",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataD",
+      "title": "物品 - 获取物品技能数据D",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据D",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataE",
+      "title": "物品 - 获取物品技能数据E",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据E",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataF",
+      "title": "物品 - 获取物品技能数据F",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据F",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataG",
+      "title": "物品 - 获取物品技能数据G",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据G",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataH",
+      "title": "物品 - 获取物品技能数据H",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据H",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDataI",
+      "title": "物品 - 获取物品技能数据I",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的数据I",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityDuration",
+      "title": "物品 - 获取物品技能持续时间(普通)",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的持续时间(普通)",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityEffectArt",
+      "title": "物品 - 获取物品技能目标点特效",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的目标点特效",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整模型路径列表，以逗号分隔；实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityHeroDuration",
+      "title": "物品 - 获取物品技能持续时间(英雄)",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的持续时间(英雄)",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityId",
+      "title": "物品 - 获取物品技能ID",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的ID",
+      "comment": "原有与新增技能合并为从0开始的连续索引，原生空槽不占位；新技能索引为添加前技能数量；无效物品或槽位返回0",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "abilcode",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityIsDisabled",
+      "title": "物品 - 技能是否被禁用",
+      "description": "物品 ${whichItem} 第 ${slot_index} 个技能是否被禁用",
+      "comment": "技能槽从 0 开始；无效物品或槽位返回false",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "boolean",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityLightningEffect",
+      "title": "物品 - 获取物品技能闪电效果",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的闪电效果",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；完整闪电类型ID列表，以逗号分隔，例如CLPB,CLSB；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMaxCool",
+      "title": "物品 - 获取物品技能最大冷却",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的最大冷却",
+      "comment": "获取物品技能最大冷却时间; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileArc",
+      "title": "物品 - 获取物品技能投射物弧度",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的投射物弧度",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileArt",
+      "title": "物品 - 获取物品技能投射物模型",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的投射物模型",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileCount",
+      "title": "物品 - 获取物品技能弹幕投射物数量",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的弹幕投射物数量",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileDamage",
+      "title": "物品 - 获取物品技能弹幕单目标伤害",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的弹幕单目标伤害",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileHoming",
+      "title": "物品 - 获取物品技能投射物允许自导",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的投射物追踪",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "boolean",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileMaxDamage",
+      "title": "物品 - 获取物品技能弹幕总伤害上限",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的弹幕总伤害上限",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityMissileSpeed",
+      "title": "物品 - 获取物品技能投射物速度",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的投射物速度",
+      "comment": "技能槽从 0 开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityRange",
+      "title": "物品 - 获取物品技能施法距离",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的施法距离",
+      "comment": "物品施法距离; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "real",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilityReqLevel",
+      "title": "物品 - 获取物品技能需求等级",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的需求等级",
+      "comment": "需求等级2以上可以对魔法免疫单位释放; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemAbilitySpecialArt",
+      "title": "物品 - 获取物品技能特殊效果",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的特殊效果",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；特殊绑点用分号;分组，例如left hand;right hand；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilitySpecialAttach",
+      "title": "物品 - 获取物品技能特殊效果附加点",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的特殊效果附加点",
+      "comment": "特殊绑点以分号;分组，例如left hand;right hand；每组内部支持空格或逗号；重新设置会替换所有组；getter返回原始输入；单位和物品技能共用规则；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilitySpellBookList",
+      "title": "物品 - 获取物品技能魔法书列表",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的魔法书列表",
+      "comment": "技能槽从 0 开始；返回逗号分隔的技能ID列表；无效槽位或非魔法书返回空字符串",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityTargetArt",
+      "title": "物品 - 获取物品技能目标特效",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的目标特效",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；技能槽位从0开始，设置随拾取、丢弃和复制保留；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityTargetAttach",
+      "title": "物品 - 获取物品技能目标特效附加点",
+      "description": "获取物品 ${whichItem} 的第 ${slot_index} 个技能的目标特效附加点 第 ${attach_index} 组",
+      "comment": "技能槽位从0开始，支持新增技能槽；修改随物品拾取、丢弃和复制保留；绑点组索引为0至5，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性，使用原版解析；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        },
+        {
+          "default_value": "0",
+          "max": 5,
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetItemAbilityTargs",
+      "title": "物品 - 获取物品技能目标允许",
+      "description": "获取物品 ${whichItem} 第 ${slot_index} 个技能的目标允许",
+      "comment": "物品目标技能的目标允许; 技能槽从0开始",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        },
+        {
+          "default_value": "0",
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "分类迁移并移除槽位上限"
+    },
+    {
+      "key": "call/DzGetItemArt",
+      "title": "物品 - 获取图标",
+      "description": "获取物品 ${whichItem} 当前使用的图标",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetItemTip",
+      "title": "物品 - 获取提示",
+      "description": "获取物品 ${whichItem} 当前使用的提示",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetItemUberTip",
+      "title": "物品 - 获取扩展提示",
+      "description": "获取物品 ${whichItem} 当前使用的扩展提示",
+      "comment": "",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "",
+          "type": "item"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetTriggerBuffId",
+      "title": "触发Buff的ID",
+      "description": "触发Buff的ID",
+      "comment": "在单位获得Buff事件的触发器动作中使用，返回Buff别名（物体编辑器中的rawId）",
+      "category": "TC_KKAPI",
+      "params": [],
+      "return_type": "buffcode",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetTriggerBuffLevel",
+      "title": "触发Buff的等级",
+      "description": "触发Buff的等级",
+      "comment": "在单位获得Buff事件的触发器动作中使用，返回内部存储值（显示时建议+1）",
+      "category": "TC_KKAPI",
+      "params": [],
+      "return_type": "integer",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetTriggerBuffTypeId",
+      "title": "触发Buff的类型ID",
+      "description": "触发Buff的类型ID",
+      "comment": "在单位获得Buff事件的触发器动作中使用，返回Buff类型FourCC（如'Bfro'、'Bhea'）",
+      "category": "TC_KKAPI",
+      "params": [],
+      "return_type": "buffcode",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetTriggerBuffUnit",
+      "title": "触发Buff的所属单位",
+      "description": "触发Buff的所属单位",
+      "comment": "在单位获得/失去Buff事件的触发器动作中使用，返回拥有该Buff的单位（等价于GetTriggerUnit）",
+      "category": "TC_KKAPI",
+      "params": [],
+      "return_type": "unit",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "call/DzGetUnitAbilityAreaEffectArt",
+      "title": "技能 - 获取技能区域效果",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的区域效果",
+      "comment": "完整模型路径列表，以逗号分隔；实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityCasterAnimation",
+      "title": "技能 - 获取技能施法者动画",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的施法者动画",
+      "comment": "逗号分隔动画属性，例如spell,channel；修改覆盖该实例的所有等级；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityCasterArt",
+      "title": "技能 - 获取技能施法者特效",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的施法者特效",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityCasterAttach",
+      "title": "技能 - 获取技能施法者特效附加点",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的施法者特效附加点 第 ${attach_index} 组",
+      "comment": "绑点组索引为0至1，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性，使用原版解析；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "0",
+          "max": 1,
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityEffectArt",
+      "title": "技能 - 获取技能目标点特效",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的目标点特效",
+      "comment": "完整模型路径列表，以逗号分隔；实际显示方式由技能自身逻辑决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityLightningEffect",
+      "title": "技能 - 获取技能闪电效果",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的闪电效果",
+      "comment": "完整闪电类型ID列表，以逗号分隔，例如CLPB,CLSB；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilitySpecialArt",
+      "title": "技能 - 获取技能特殊效果",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的特殊效果",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；特殊绑点用分号;分组，例如left hand;right hand；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilitySpecialAttach",
+      "title": "技能 - 获取技能特殊效果附加点",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的特殊效果附加点",
+      "comment": "特殊绑点以分号;分组，例如left hand;right hand；每组内部支持空格或逗号；重新设置会替换所有组；getter返回原始输入；单位和物品技能共用规则；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityTargetArt",
+      "title": "技能 - 获取技能目标特效",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的目标特效",
+      "comment": "多个模型以逗号,分隔；通用附加特效流程中，显式设置对应绑点且有多组时按索引配对；模型不足复用末项，空模型项跳过对应组；单模型共用；技能专用流程由引擎决定；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "call/DzGetUnitAbilityTargetAttach",
+      "title": "技能 - 获取技能目标特效附加点",
+      "description": "获取单位 ${u} 的技能 ${abil_id}的目标特效附加点 第 ${attach_index} 组",
+      "comment": "绑点组索引为0至5，设置时同步维护组数；left hand、hand left或hand,left均表示同一组绑点属性，使用原版解析；仅影响指定实例；空字符串清空配置，未设置时读取原始数据",
+      "category": "TC_KKPRE",
+      "params": [
+        {
+          "default_value": "",
+          "type": "unit"
+        },
+        {
+          "default_value": "",
+          "type": "abilcode"
+        },
+        {
+          "default_value": "0",
+          "max": 5,
+          "min": 0,
+          "type": "integer"
+        }
+      ],
+      "return_type": "string",
+      "script_name": "",
+      "change": "新增"
+    },
+    {
+      "key": "event/DzTriggerRegisterPlayerUnitBuffAcquireEvent",
+      "title": "玩家单位事件 - 单位获得Buff",
+      "description": "${whichPlayer} 的单位获得Buff",
+      "comment": "注册玩家的单位获得Buff事件，包括技能、物品、DzUnitAddBuff添加的Buff",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "PlayerALL",
+          "type": "player"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    },
+    {
+      "key": "event/DzTriggerRegisterPlayerUnitBuffLoseEvent",
+      "title": "玩家单位事件 - 单位失去Buff",
+      "description": "${whichPlayer} 的单位失去Buff",
+      "comment": "注册玩家的单位失去Buff事件，包括自然到期、被驱散、被覆盖等所有失去情况",
+      "category": "TC_KKAPI",
+      "params": [
+        {
+          "default_value": "PlayerALL",
+          "type": "player"
+        }
+      ],
+      "return_type": "",
+      "script_name": "",
+      "change": "仅分类迁移"
+    }
+  ]
+}
