@@ -10,13 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def build(output):
     files = [ROOT / name for name in (
         "SKILL.md", "README.md", "NOTICE.md",
-        "scripts/ask.py", "scripts/search.py",
+        "scripts/ask.py", "scripts/search.py", "scripts/doctor.py", "scripts/editor-ports.ps1",
+        "检查环境.ps1", "data/library-manifest.json", "data/library.sqlite3.gz",
         "scripts/library.py", "scripts/scan_editor.py",
         "scripts/validate_gui_params.py", "scripts/blueprint.py",
         "scripts/workflow.py", "scripts/acceptance.py", "scripts/collect_evidence.py", "scripts/create_gui_trigger.py", "scripts/check_bag48_source.ps1")]
     for folder in ("references", "assets/bag48-gui"):
         files.extend(p for p in (ROOT / folder).rglob("*")
-                     if p.is_file() and "__pycache__" not in p.parts)
+                     if p.is_file() and "__pycache__" not in p.parts
+                     and p != ROOT / "references/execution-review-20261125.md")
     files = sorted(set(files))
     for path in files:
         if not path.is_file():

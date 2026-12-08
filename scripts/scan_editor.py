@@ -13,11 +13,12 @@ from urllib.request import Request, urlopen
 
 
 class MCP:
-    def __init__(self, url):
+    def __init__(self, url, timeout=30):
         address = urlsplit(url)
         if address.hostname not in ('127.0.0.1', 'localhost', '::1') or address.scheme != 'http':
             raise ValueError('请使用本机编辑器的 http MCP 地址。')
         self.url = url
+        self.timeout = timeout
         self.headers = {'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream'}
         self.counter = 0
         self.encoding_warnings = []
@@ -34,7 +35,7 @@ class MCP:
         if params is not None:
             body['params'] = params
         data = json.dumps(body).encode('utf-8')
-        with urlopen(Request(self.url, data=data, headers=self.headers), timeout=30) as response:
+        with urlopen(Request(self.url, data=data, headers=self.headers), timeout=self.timeout) as response:
             session = response.headers.get('Mcp-Session-Id')
             if session:
                 self.headers['Mcp-Session-Id'] = session

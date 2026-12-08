@@ -42,6 +42,11 @@ def add_editor_nodes(db):
         records.append((-index, "节点", title, scope, "references/kkwe-2.0.17-nodes.json#" + node["key"],
                         "\n".join(line for line in lines if line)))
     db.execute("CREATE TEMP TABLE current_nodes (id INTEGER PRIMARY KEY, kind, title, scope, path, body)")
+    templates = json.loads((ROOT / "references/basic-examples.json").read_text("utf-8"))
+    for item in templates:
+        body = "\n".join([item["tree"], "测试：" + item["test"], item["keywords"], *item["keys"]])
+        records.append((item["id"], "模板", item["title"], "基础示例 · 节点定义已核对",
+                        "references/basic-examples.json#" + str(item["id"]), body))
     db.executemany("INSERT INTO current_nodes VALUES (?,?,?,?,?,?)", records)
     db.execute("""CREATE TEMP VIEW entries AS
                   SELECT rowid AS rowid, kind, title, scope, path, body FROM main.entries
@@ -49,8 +54,11 @@ def add_editor_nodes(db):
 
 
 def search(db, words, kind, limit, match_all=True):
-    filters = ["kind = ?" if kind else "kind != '旧文档'"]
-    params = [kind] if kind else []
+    if kind == "案例":
+        filters, params = ["kind NOT IN ('旧文档','模板')"], []
+    else:
+        filters = ["kind = ?" if kind else "kind != '旧文档'"]
+        params = [kind] if kind else []
     matches = ["(instr(lower(title), lower(?)) > 0 OR instr(lower(body), lower(?)) > 0)" for _ in words]
     filters.append("(" + (" AND " if match_all else " OR ").join(matches) + ")")
     for word in words:
@@ -67,18 +75,31 @@ def search(db, words, kind, limit, match_all=True):
 def main(database=None, kinds=KINDS, before_search=None):
     parser = argparse.ArgumentParser(description="按关键词查 KKWE 作者案例及原文件。多个词以空格分隔。")
     parser.add_argument("words", nargs="*")
-    parser.add_argument("--kind", choices=(*kinds, "案例"), help="可省略；案例搜索全部非归档分类")
+    parser.add_argument("--kind", choices=(*kinds, "案例", "模板"), help="可省略；模板查三个基础触发")
     parser.add_argument("--limit", type=int, default=8, choices=range(1, 101), metavar="1–100")
     parser.add_argument("--show", type=int, metavar="ID", help="查看本版索引中指定条目的全文")
     if before_search is not None:
-        parser.add_argument("--editor-url", required=True, help="当前 KKWE 官方 MCP 的实际本机地址")
+        mode = parser.add_mutually_exclusive_group()
+        mode.add_argument("--current", action="store_true", help="必须确认当前地图，失败时停止")
+        mode.add_argument("--editor-url", help="核对指定本机编辑器，失败时停止")
+        mode.add_argument("--offline", action="store_true", help="仅查本地资料，跳过编辑器发现")
+        parser.add_argument("--update-library", action="store_true", help="主动向 GitHub 请求更新资料")
     args = parser.parse_args()
     words = list(dict.fromkeys(w for arg in args.words for w in arg.split()))
-    if not words and args.show is None:
+    update = getattr(args, "update_library", False)
+    if update and args.offline:
+        parser.error("--offline 与 --update-library 不能同时使用")
+    if not words and args.show is None and not update:
         parser.error("请给出关键词或 --show ID")
-    if before_search is not None:
-        before_search(args.editor_url)
-    path = database() if database is not None else ROOT / "references" / "library.sqlite3"
+    if before_search is not None and not args.offline and (not update or words or args.show is not None or args.current or args.editor_url):
+        before_search(args.editor_url, args.current)
+    if database is None:
+        path = ROOT / "references" / "library.sqlite3"
+    else:
+        path = database(update=True) if update else database()
+    if update and not words and args.show is None:
+        print("当前可用资料库：" + path.name)
+        return
     uri = path.as_uri() + "?mode=ro"
     db = sqlite3.connect(uri, uri=True)
     try:
@@ -89,7 +110,7 @@ def main(database=None, kinds=KINDS, before_search=None):
                 parser.exit(1, "该条目不存在。\n")
             print("\n".join(row))
         else:
-            kind = None if args.kind == "案例" else args.kind
+            kind = args.kind
             rows = search(db, words, kind, args.limit)
             if not rows and len(words) > 1:
                 rows = search(db, words, kind, args.limit, match_all=False)

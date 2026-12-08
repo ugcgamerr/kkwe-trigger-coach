@@ -98,11 +98,22 @@ def prepare(catalog, blueprint, run, mode, map_identity, model, editor_instance=
     return state
 
 
-def probe_groups(state, adapter):
+def probe_groups(state, adapter, catalog=None):
     data = read(adapter)
-    if (data.get('schema_version') != 1 or data.get('editor_instance') != state['editor_instance']
-            or data.get('catalog_sha256') != state['inputs']['catalog.json']):
+    if data.get('schema_version') != 1 or data.get('editor_instance') != state['editor_instance']:
         raise ValueError('Adapter belongs to another editor or catalog')
+    if data.get('catalog_sha256') != state['inputs']['catalog.json']:
+        original = data.get('catalog_artifact')
+        if not original or original.get('sha256') != data.get('catalog_sha256') or catalog is None:
+            raise ValueError('Adapter belongs to another editor or catalog')
+        before = read(artifact(original, adapter.parent))
+        current = dict(catalog)
+        if not before.get('checkedUTC') or not current.get('checkedUTC'):
+            raise ValueError('Missing original or current scan timestamp')
+        before.pop('checkedUTC')
+        current.pop('checkedUTC')
+        if before != current:
+            raise ValueError('Adapter belongs to another editor or catalog')
     groups = {}
     for name, probe in data['probes'].items():
         layout = BLOCKS[name]
@@ -138,7 +149,7 @@ def write_plan(run, map_identity, editor_instance, adapter=None):
     if not plan.get('tests'):
         raise ValueError('Plan at least one observable acceptance case before writing')
     catalog = read(run / 'catalog.json')
-    groups = probe_groups(state, adapter) if adapter else {}
+    groups = probe_groups(state, adapter, catalog) if adapter else {}
     operations = write_operations(catalog, plan, groups)
     path = run / 'write-plan.json'
     operations.update(adapter_groups=groups, blueprint_sha256=state['inputs']['blueprint.json'],

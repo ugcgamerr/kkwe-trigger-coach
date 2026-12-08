@@ -1,0 +1,53 @@
+[
+  {
+    "id": -100001,
+    "title": "英雄进入区域加金币",
+    "keywords": "英雄进区 加钱 区域奖励 金币 进入营地",
+    "tree": "准备：在地形编辑器创建矩形区域“营地”。\n事件：单位进入区域“营地”。\n条件：进入的单位属于英雄类型，等于真。\n动作：给进入单位的拥有者增加 100 金币。\n变量：无。每次重新进入都会触发。",
+    "test": "英雄进入一次，金币增加 100；普通单位进入，金币不变；英雄离开再进入，再增加 100。",
+    "keys": [
+      "event/TriggerRegisterEnterRectSimple",
+      "condition/OperatorCompareBoolean",
+      "call/IsUnitType",
+      "call/GetEnteringUnit",
+      "action/AdjustPlayerStateBJ",
+      "call/GetOwningPlayer"
+    ]
+  },
+  {
+    "id": -100002,
+    "title": "击杀敌方单位奖励金币",
+    "keywords": "单位死亡 击杀奖励 杀怪 金币 加钱 击杀者",
+    "tree": "事件：任意单位死亡。\n条件：击杀单位不等于无单位；死亡单位是击杀单位拥有者的敌人，等于真。\n动作：给击杀单位的拥有者增加 50 金币。\n变量：无。使用击杀单位判断奖励归属。",
+    "test": "玩家击杀敌方单位得到 50 金币；击杀友方或无击杀者的死亡不给奖励。",
+    "keys": [
+      "event/TriggerRegisterAnyUnitEventBJ",
+      "condition/OperatorCompareUnit",
+      "condition/OperatorCompareBoolean",
+      "call/GetKillingUnitBJ",
+      "call/GetDyingUnit",
+      "call/IsUnitEnemy",
+      "call/GetOwningPlayer",
+      "action/AdjustPlayerStateBJ"
+    ]
+  },
+  {
+    "id": -100003,
+    "title": "单体技能生效时造成额外伤害",
+    "keywords": "施法命中 技能伤害 单位目标 技能生效 施放法术",
+    "tree": "准备：选一个以单个敌方单位为目标的技能，把下文的“指定技能”换成本图技能。\n事件：任意单位发动技能效果。\n条件：施放的技能等于指定技能；技能目标单位不等于无单位；目标是施法者拥有者的敌人，等于真。\n动作：使施法单位对技能目标单位造成 100 点伤害，攻击类型选法术，伤害类型选普通。\n变量：无。在技能生效时结算额外伤害；弹道碰撞时结算的技能需另行设计。",
+    "test": "指定技能对敌人生效时额外结算一次；其他技能或无单位目标时不结算。实际扣血受目标减伤和免疫影响。",
+    "keys": [
+      "event/TriggerRegisterAnyUnitEventBJ",
+      "condition/OperatorCompareAbilityId",
+      "call/GetSpellAbilityId",
+      "condition/OperatorCompareUnit",
+      "call/GetSpellTargetUnit",
+      "condition/OperatorCompareBoolean",
+      "call/IsUnitEnemy",
+      "call/GetOwningPlayer",
+      "call/GetSpellAbilityUnit",
+      "action/UnitDamageTargetBJ"
+    ]
+  }
+]

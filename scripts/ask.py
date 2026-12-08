@@ -1,29 +1,41 @@
 import sys
 import sqlite3
+import subprocess
 
-from library import ensure_library
+from library import ensure_library, INDEX, MANIFEST
 from search import KINDS, ROOT, main
-from scan_editor import MCP
+from doctor import connect
 
 
-def check_editor(url):
+def check_editor(url=None, required=False):
     try:
-        client = MCP(url)
-        info = client.call('get_map_info', {})
-        if not isinstance(info, dict) or not info.get('map_name'):
-            raise ValueError('get_map_info 未返回有效地图名称')
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        raise RuntimeError('KKWE 官方 MCP 接入检查失败，请打开目标地图并核对实际端口。' + str(error)) from error
-    print('KKWE MCP 已连接，当前地图为「' + info['map_name'] + '」。', file=sys.stderr)
+        address, name = connect(url)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        if required or url:
+            raise RuntimeError('当前地图未确认。' + str(error)) from error
+        print('本次使用随包资料。' + str(error), file=sys.stderr)
+        return
+    print(f'KKWE MCP 已连接，当前地图为「{name}」，地址 {address}。', file=sys.stderr)
 
 
-def database():
+def bundled_fetch(tag, asset, limit):
+    if asset not in (INDEX, MANIFEST):
+        raise ValueError("未知资料附件")
+    path = ROOT / 'data' / asset
+    if path.stat().st_size > limit:
+        raise ValueError("随包资料附件过大")
+    return path.read_bytes()
+
+
+def database(update=False):
     bundled = ROOT / 'references' / 'library.sqlite3'
-    if bundled.is_file():
+    if bundled.is_file() and not update:
         return bundled
-    path = ensure_library(check_updates='--show' not in sys.argv[1:])
-    if not has_gui_case(path):
+    path = ensure_library(check_updates=False, fetch=bundled_fetch)
+    if update:
         path = ensure_library(force_update=True)
+    if not has_gui_case(path):
+        path = ensure_library(force_update=True, fetch=bundled_fetch)
     if not has_gui_case(path):
         raise RuntimeError('资料库尚未更新到GUI样例版本，请检查下载连接。当前GUI样例可在 references/bag48-gui.md 中读取。')
     return path
