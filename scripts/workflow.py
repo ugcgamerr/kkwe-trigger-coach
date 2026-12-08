@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 from datetime import datetime, timezone
 
 from acceptance import artifact, digest, verify
@@ -28,7 +29,15 @@ def write(path, value):
             # Editor catalogs can contain escaped unpaired UTF-16 surrogates.
             # Preserve them losslessly as JSON escapes, never silently discard.
             json.dump(value, f, ensure_ascii=True, indent=2)
-        os.replace(temporary, path)
+        # Retry only the same atomic file replacement, never the editor operation.
+        for attempt in range(4):
+            try:
+                os.replace(temporary, path)
+                break
+            except PermissionError as exc:
+                if getattr(exc, 'winerror', None) not in (5, 32, 33) or attempt == 3:
+                    raise
+                time.sleep(0.04 * (attempt + 1))
     finally:
         if temporary is not None and os.path.exists(temporary):
             os.unlink(temporary)
