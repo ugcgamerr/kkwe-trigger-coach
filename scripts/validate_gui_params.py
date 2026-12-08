@@ -1,12 +1,31 @@
 """Read-only preflight for flat ECA blueprints and nested call parameters.
 
 Input: scan_editor.py snapshot plus {variables: [...], triggers: [...]}.
-This validates formal parameter encoding, not runtime behavior or presets.
+Validates formal encoding and checks preset keys supplied by the current catalog.
 Unsupported ECA children fail closed and require a separately verified checker.
 """
 import argparse
 import json
+import re
 from pathlib import Path
+
+
+OBJECT_NAME = re.compile(r'^gg_(?:rct|unit|dest|item|cam|snd)_[A-Za-z0-9_]+$')
+
+
+def map_objects_from_script(script):
+    """Read exported JASS globals without inferring identifiers from display names."""
+    globals_block = re.findall(r'(?ms)^\s*globals[ \t]*$\n(.*?)^\s*endglobals[ \t]*$', script)
+    objects = {}
+    pattern = r'(?m)^[ \t]*([a-z][A-Za-z0-9_]*)[ \t]+(gg_[A-Za-z0-9_]+)(?:[ \t]*(?:=|$))'
+    for block in globals_block:
+        for kind, name in re.findall(pattern, block):
+            if not OBJECT_NAME.fullmatch(name):
+                continue
+            if name in objects:
+                raise ValueError('Duplicate preplaced map object: ' + name)
+            objects[name] = kind
+    return objects
 
 
 def validate(catalog, blueprint):
@@ -15,17 +34,72 @@ def validate(catalog, blueprint):
     declarations = blueprint.get('variables', [])
     if 'variable' in blueprint:
         declarations = declarations + [blueprint['variable']]
-    variables = {v['name']: v['type'] for v in declarations}
+    variables = {v['name']: v for v in declarations}
 
     def error(path, message):
         errors.append({'path': path, 'message': message})
 
-    def variable_type(value):
-        if value in variables:
-            return variables[value]
-        if isinstance(value, str) and value.startswith('udg_'):
-            return variables.get(value[4:])
-        return None
+    def declared(value):
+        if not isinstance(value, str):
+            return None
+        if value.startswith('udg_'):
+            value = value[4:]
+        return variables.get(value)
+
+    def parameter(p, expected, path, target=False, default=None):
+        if not isinstance(p, dict):
+            error(path, 'Use explicit parameter objects for preflight')
+            return
+        if set(p) - {'type', 'type_name', 'value', 'func_params', 'array_index'}:
+            error(path, 'Unsupported parameter field')
+        if expected is not None and p.get('type_name') != expected:
+            error(path, 'Expected type_name %s; got %s' % (expected, p.get('type_name')))
+        kind = p.get('type')
+        value = p.get('value')
+        if not isinstance(value, str):
+            error(path, 'Parameter value must be a string, not an object')
+            return
+        if kind not in ('string', 'preset', 'variable', 'function'):
+            error(path, 'Unknown parameter kind')
+            return
+        if kind != 'function' and 'func_params' in p:
+            error(path, 'Only a function can contain func_params')
+        if (kind == 'string' and value.lstrip().startswith(("{'type':", '{"type":'))):
+            error(path, 'Parameter object was serialized as text')
+        if 'array_index' in p and kind != 'variable':
+            error(path, 'Only a variable can have an array index')
+        if value.startswith(('gg_rct_', 'gg_unit_', 'gg_dest_', 'gg_item_', 'gg_cam_', 'gg_snd_')) and kind in ('variable', 'preset'):
+            if kind != 'variable':
+                error(path, 'Map objects must use variable references, not presets')
+            else:
+                object_type = catalog.get('map_objects', {}).get(value)
+                if object_type is None:
+                    error(path, 'Map object is missing from the current map script: ' + value)
+                elif p.get('type_name') != object_type:
+                    error(path, 'Map object is ' + object_type + '; argument declares ' + str(p.get('type_name')))
+                if target or 'array_index' in p:
+                    error(path, 'Preplaced map objects cannot be assignment targets or indexed')
+            return
+        if kind == 'variable':
+            var = declared(value)
+            if var is None:
+                error(path, 'Variable is missing from declarations')
+            else:
+                if not target and expected not in (None, 'AnyGlobal', 'Null', var['type']):
+                    types = catalog.get('types', {})
+                    bases = {types.get(t, {}).get('base_type') for t in (var['type'], expected)}
+                    if None in bases or len(bases) != 1:
+                        error(path, 'Variable type differs from the expected argument')
+                if 'array_index' in p:
+                    if not var.get('array', False):
+                        error(path, 'Indexed variable is not an array')
+                    parameter(p['array_index'], 'integer', path + '/array_index')
+        if kind == 'preset':
+            known = catalog.get('presets', {}).get(p.get('type_name'))
+            if not value or (known is not None and value not in known and value != default):
+                error(path, 'Preset key is missing from the current parameter definition')
+        if kind == 'function':
+            node('call', value, p.get('func_params'), path + '/' + value)
 
     def node(section, name, parameters, path):
         definition = functions.get(section + '/' + str(name))
@@ -42,26 +116,15 @@ def validate(catalog, blueprint):
             if not isinstance(target, dict) or target.get('type') != 'variable':
                 error(path + '/0', 'Assignment target must be a variable')
             else:
-                assigned_type = variable_type(target.get('value'))
+                var = declared(target.get('value'))
+                assigned_type = var['type'] if var else None
                 if assigned_type is None:
                     error(path + '/0', 'Target variable is missing from declarations')
         for i, (p, f) in enumerate(zip(parameters, formal)):
             ppath = path + '/' + str(i)
-            if not isinstance(p, dict):
-                error(ppath, 'Use explicit parameter objects for preflight')
-                continue
-            expected = assigned_type if name == 'SetVariable' and section == 'action' and i == 1 else f['type']
-            if expected is not None and p.get('type_name') != expected:
-                error(ppath, 'Expected type_name %s; got %s' % (expected, p.get('type_name')))
-            kind = p.get('type')
-            if kind not in ('string', 'preset', 'variable', 'function'):
-                error(ppath, 'Unknown parameter kind')
-            if 'value' not in p:
-                error(ppath, 'Missing parameter value')
-            if kind == 'variable' and variable_type(p.get('value')) is None:
-                error(ppath, 'Variable is missing from declarations')
-            if kind == 'function':
-                node('call', p.get('value'), p.get('func_params'), ppath + '/' + str(p.get('value')))
+            is_assignment = section == 'action' and name == 'SetVariable'
+            expected = assigned_type if is_assignment and i == 1 else f['type']
+            parameter(p, expected, ppath, target=is_assignment and i == 0, default=f.get('default_value'))
 
     triggers = blueprint.get('triggers')
     if not isinstance(triggers, list) or not triggers:
