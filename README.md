@@ -1,6 +1,6 @@
 # KKWE 触发编写助手
 
-版本 2026.11.25.5（地图引用与证据采集候选）
+版本 2026.12.08.1（候选版）
 
 节点资料更新于 2026-12-08，适配 KKWE 2.0.17.2634。随本包提供的 181 条节点定义已接入关键词检索；安装本地更新时直接解压本 ZIP。
 
@@ -14,7 +14,7 @@
 
 ## 安装与开始
 
-[下载 2026.11.25.5 候选版安装包](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/download/public-2026.11.25.5/kkwe-trigger-coach-lite.zip) · [版本说明](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/tag/public-2026.11.25.5)
+[下载 2026.12.08.1 候选版安装包](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/download/public-2026.12.08.1/kkwe-trigger-coach-lite.zip) · [版本说明](https://github.com/ugcgamerr/kkwe-trigger-coach/releases/tag/public-2026.12.08.1)
 
 1. 准备支持本地 Skill、文件读取与命令执行的 AI 客户端，本机安装 Python 3.8 或更高版本。编辑器须启用官方 MCP，并打开目标地图。
 2. 解压安装包，把整个 kkwe-trigger-coach-lite 文件夹导入客户端的 Skill 管理入口，或放入客户端明确配置的 Skill 目录。各客户端目录不同，以其设置为准。
