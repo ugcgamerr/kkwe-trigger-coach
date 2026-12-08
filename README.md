@@ -24,6 +24,8 @@
 
 ## 资料和更新
 
+如果 Windows 提示无法运行 PowerShell 脚本，可在客户端已有的 Python 环境直接执行 `python -X utf8 scripts/doctor.py --editor-url http://127.0.0.1:实际端口/mcp`，把“实际端口”替换为日志中的数字。这个入口直接核对地图；只问写法时也可以使用 `scripts/ask.py --offline 关键词`。
+
 随包目录包含 2.0.17.2634 的 181 条变更定义、三个基础模板和既有历史资料。普通查询优先使用本机资料。主动更新资料时可让 AI 运行 `scripts/ask.py --update-library`，更新失败会提示并保留可用缓存。替换 Skill 前请备份自行修改的内容。卸载时移除客户端中的 Skill，缓存位于 `%LOCALAPPDATA%/kkwe-trigger-coach`，可按需清理。
 
 连接当前地图和运行脚本需要客户端具备本地工具权限。未公开地图相关的对话与工具结果按所用客户端的数据处理规则处理。社群公开地图和材料仅供学习，使用范围见 [NOTICE.md](NOTICE.md)。
